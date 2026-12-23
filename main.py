@@ -25,10 +25,16 @@ def extract_text_from_pdf(data_path):
         text = page.get_text()
 
         if search_word.lower() in text.lower():
-            print(f"\nFound '{search_word}' on page {page_num}")
+            position = text.lower().find(search_word.lower())
 
+            start = max(0, position - 150)
+            end = position + len(search_word) + 150
+
+            snippet = text[start:end]
+
+            print(f"\nFound '{search_word}' on page {page_num}")
             print("Relevant text:")
-            print(text[:500])
+            print(snippet)
 
     document.close()
 
