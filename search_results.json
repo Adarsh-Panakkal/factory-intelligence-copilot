@@ -1,0 +1,36 @@
+{
+    "search_word": "engine oil",
+    "total_matching_pages": 33,
+    "displayed_results": [
+        {
+            "manual": "Hyundai.pdf",
+            "page": 341,
+            "snippet": "6-29\n6.                 WHEN ENGINE OIL PRESSURE WARNING LAMP LIGHTS UP(Engine is started)\n·Before disconnecting the connector, always turn the starting switch OFF.\n·Before carrying out bel",
+            "score": 4
+        },
+        {
+            "manual": "Doosan.pdf",
+            "page": 249,
+            "snippet": "ure 21) and axle (4) holes and pin\n(6) them together.\n4.\nInstall floating seal (7, Figure 22) inside the idler (2) and\nbearing (3).\nNOTE:\nApply clean engine oil to the joint side of the\nfloating seal. Apply grease to the floating seal\nO-ring.\n5.\nInstall idler (2, Figure 23) on the axle.\n6.\nInstall bearing (3,",
+            "score": 2
+        },
+        {
+            "manual": "Doosan.pdf",
+            "page": 253,
+            "snippet": "gure 30) and axle (3) pin holes and pin (5)\nthe collar.\n4.\nInsert floating seals (6, Figure 31) into the roller (1) and\ncollar (2).\nNOTE:\nApply clean engine oil to the joint side of the\nfloating seal. Apply grease to the floating seal\nO-ring.\n5.\nSlide the axle inside the roller.\n6.\nInstall the collar (2, Figu",
+            "score": 2
+        },
+        {
+            "manual": "Doosan.pdf",
+            "page": 257,
+            "snippet": "y.\nInsert bushing (4 and 5, Figure 41) into the roller (1).\n2.\nInsert floating seal (6, Figure 42) into the roller (1) and\nbushing.\nNOTE:\nApply clean engine oil to the joint side of the\nfloating seal. Apply grease to the floating seal\nO-ring.\n3.\nInstall the axle (2), O-ring (8) and thrust ring (3).\n4.\nInstall",
+            "score": 2
+        },
+        {
+            "manual": "Doosan.pdf",
+            "page": 683,
+            "snippet": "low 12 ±1V] or \novercharge [voltage \nof \"R(I)\" terminal is \nabove 33(V)].\nNormally, it lights \nwhen starting engine \nand is out after engine \nstarts.\nEngine Oil \nPressure\nCN5 - 5\nCN1 - 8 (9)\nIt lights when engine \noil pressure is below \nthe reference.\nAfter starting engine, \nif engine oil pressure \nis insuffi",
+            "score": 2
+        }
+    ]
+}

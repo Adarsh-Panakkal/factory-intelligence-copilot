@@ -1,45 +1,123 @@
 
 
+
+
+
 import pymupdf
+import json
 from pathlib import Path
 
-# Define the PDF file path
-data_path = Path(r"C:\DATASCIENCE\factory-intelligence-copilot\data\manuals\Doosan.pdf")
+data_path = Path(
+    r"C:\DATASCIENCE\factory-intelligence-copilot\data\manuals"
+)
 
 
-def extract_text_from_pdf(data_path):
-    """Search for a specific word in a PDF manual."""
-
+def search_manuals(data_path):
     if not data_path.exists():
-        print(f"Error: PDF file not found at {data_path}")
+        print(f"Error: Folder not found at {data_path}")
         return
 
-    document = pymupdf.open(data_path)
+    search_word = input(
+        "Enter a word to search in the manuals: "
+    ).strip()
 
-    print("PDF loaded successfully!")
-    print(f"Total pages: {len(document)}")
+    if not search_word:
+        print("Please enter a search word.")
+        return
 
-    search_word = input("Enter a word to search in the manual: ")
+    pdf_files = list(data_path.glob("*.pdf"))
 
-    for page_num, page in enumerate(document, start=1):
-        text = page.get_text()
+    if not pdf_files:
+        print("No PDF manuals found in the folder.")
+        return
 
-        if search_word.lower() in text.lower():
-            position = text.lower().find(search_word.lower())
+    search_results = []
 
-            start = max(0, position - 150)
-            end = position + len(search_word) + 150
+    for pdf_file in pdf_files:
+        print(f"\nSearching in: {pdf_file.name}")
 
-            snippet = text[start:end]
+        document = pymupdf.open(pdf_file)
 
-            print(f"\nFound '{search_word}' on page {page_num}")
-            print("Relevant text:")
-            print(snippet)
+        try:
+            for page_num, page in enumerate(document, start=1):
+                text = page.get_text()
 
-    document.close()
+                if search_word.lower() in text.lower():
+                    position = text.lower().find(search_word.lower())
+
+                    start = max(0, position - 150)
+                    end = position + len(search_word) + 150
+
+                    snippet = text[start:end]
+
+                    match_count = text.lower().count(
+                        search_word.lower()
+                    )
+
+                    result = {
+                        "manual": pdf_file.name,
+                        "page": page_num,
+                        "snippet": snippet,
+                        "score": match_count
+                    }
+
+                    search_results.append(result)
+
+        finally:
+            document.close()
+
+    # SORT RESULTS
+    search_results.sort(
+        key=lambda result: result["score"],
+        reverse=True
+    )
+
+    total_results = len(search_results)
+
+    # KEEP TOP 5 RESULTS
+    search_results = search_results[:5]
+
+    # DISPLAY RESULTS
+    print("\n" + "=" * 50)
+    print("SEARCH RESULTS SUMMARY")
+    print("=" * 50)
+
+    print(f"Search word: {search_word}")
+    print(f"Total matching pages: {total_results}")
+    print(f"Displaying top results: {len(search_results)}")
+
+    for result in search_results:
+        print("\nManual:", result["manual"])
+        print("Page:", result["page"])
+        print("Relevance score:", result["score"])
+        print("Relevant text:")
+        print(result["snippet"])
+        print("-" * 50)
+
+    # SAVE SEARCH RESULTS
+    output_data = {
+        "search_word": search_word,
+        "total_matching_pages": total_results,
+        "displayed_results": search_results
+    }
+
+    with open(
+        "search_results.json",
+        "w",
+        encoding="utf-8"
+    ) as file:
+        json.dump(
+            output_data,
+            file,
+            ensure_ascii=False,
+            indent=4
+        )
+
+    print("\nSearch results saved to search_results.json")
 
 
 if __name__ == "__main__":
-    extract_text_from_pdf(data_path)
+    search_manuals(data_path)
+
 
 
